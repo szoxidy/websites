@@ -181,21 +181,6 @@ header, section, footer, aside, nav, article, figure {
   display: block;
 }
 
-#currentTime {
-  display: inline-block;
-  font-size: 16px;
-  animation: current-time-gradient 8s linear infinite;
-  background-image: linear-gradient(to right,
-  #38b1fd, #300082, #ff4c98,
-  green, yellow, orange, red);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-repeat: no-repeat;
-  background-position: 0 50%;
-  background-size: 200% 100%;
-}
-
 input, textarea, button, select {
   font-family: inherit;
 }
@@ -271,14 +256,5 @@ input, textarea, button, select {
   100% {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes current-time-gradient {
-  from {
-    background-position: 0 50%;
-  }
-  to {
-    background-position: 100% 50%;
   }
 }

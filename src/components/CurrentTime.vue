@@ -49,10 +49,10 @@ onUnmounted(() => {
 }
 
 #currentTime {
-  /* 时间显示样式 */
-  color: #2c3e50;
-  font-weight: 500;
+  display: inline-block;
+  color: var(--current-time-color);
+  font-size: 16px;
+  font-weight: 300;
+  transition: color .3s ease;
 }
-
-
 </style>
