@@ -25,9 +25,10 @@ export function useSearch(): boolean {
     let URL = elementById.value.trim();
     if (!URL) return false;
 
-    // 1. 本地文件路径（Windows 本地文件，如 "C:\path" 或 "C:/path"）
-    if (/^[A-Za-z]:[\\\/].*/.test(URL)) {
-        return navigateAndClear(`file:///${URL}`);
+    // 1. 本地路径保留在输入框中，方便复制到文件管理器
+    if (/^(?:[a-z]:[\\/]|\\\\|file:\/\/)/i.test(URL)) {
+        window.alert("浏览器限制网页打开本地路径，请用系统文件管理器打开。");
+        return false;
     }
 
     // 2. 以协议头或 www. 开头，统一跳到 https
