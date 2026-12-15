@@ -51,7 +51,7 @@ $theme-light: (
         current-time: #2c3e50,
         bookmark-grid-card-bg: #efefef,
         bookmark-grid-card-border: rgba(217, 217, 217, 0.1),
-        bookmark-grid-url: #e6e6e6
+        bookmark-grid-url: #000000
 );
 
 $theme-dark: (
@@ -64,7 +64,7 @@ $theme-dark: (
         current-time: #c5c5d2,
         bookmark-grid-card-bg: #1b1b1b,
         bookmark-grid-card-border: rgba(38, 38, 38, 0.7),
-        bookmark-grid-url: #e6e6e6
+        bookmark-grid-url: #000000
 );
 
 @mixin apply-theme($theme) {
@@ -106,10 +106,8 @@ $theme-dark: (
 
 /* 用户手动覆盖 */
 html.light-mode {
-  #Github {
-    filter: drop-shadow(0 0 0.8rem color-mix(in srgb, var(--glow-color) 40%, transparent));
-  }
-
+  .invert-dark,
+  #Github,
   #ChatGPT {
     filter: drop-shadow(0 0 0.8rem color-mix(in srgb, var(--glow-color) 40%, transparent));
   }
@@ -118,11 +116,8 @@ html.light-mode {
 }
 
 html.dark-mode {
-  #Github {
-    filter: invert(1) drop-shadow(0 0 0.8rem color-mix(in srgb, var(--glow-color) 80%, transparent));
-    pointer-events: none;
-  }
-
+  .invert-dark,
+  #Github,
   #ChatGPT {
     filter: invert(1) drop-shadow(0 0 0.8rem color-mix(in srgb, var(--glow-color) 80%, transparent));
     pointer-events: none;

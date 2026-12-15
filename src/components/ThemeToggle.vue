@@ -2,13 +2,13 @@
   <button
     class="switch-theme"
     type="button"
-    :aria-label="isNeon ? '切换到浅色模式' : '切换到深色模式'"
-    :title="isNeon ? '切换到浅色模式' : '切换到深色模式'"
-    @click="toggleNeon"
+    :aria-label="isDark ? '切换到浅色模式' : '切换到深色模式'"
+    :title="isDark ? '切换到浅色模式' : '切换到深色模式'"
+    @click="toggleTheme"
   >
     <svg
       class="theme-icon"
-      :class="isNeon ? 'is-moon' : 'is-sun'"
+      :class="isDark ? 'is-moon' : 'is-sun'"
       viewBox="0 0 100 100"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -43,17 +43,18 @@
 </template>
 
 <script setup lang="ts">
-import {applyTheme, hasManual, isNeon, prefersDark, toggleNeon} from '@/composables/useThemeSwitch'
-import {computed, nextTick, onMounted, onUnmounted, ref, watch} from 'vue'
+import { applyTheme, hasManual, isDark, prefersDark, toggleTheme } from '@/composables/useThemeSwitch'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 
 type SvgAnimateElement = SVGElement & { beginElement: () => void }
 
 const sunPath = 'M70 49.5C70 60.8218 60.8218 70 49.5 70C38.1782 70 29 60.8218 29 49.5C29 38.1782 38.1782 29 49.5 29C60 29 69.5 38 70 49.5Z'
 const moonPath = 'M70 49.5C70 60.8218 60.8218 70 49.5 70C38.1782 70 29 60.8218 29 49.5C29 38.1782 38.1782 29 49.5 29C39 45 49.5 59.5 70 49.5Z'
-const activePath = computed(() => isNeon.value ? moonPath : sunPath)
+const activePath = computed(() => isDark.value ? moonPath : sunPath)
 const morphAnimation = ref<SvgAnimateElement | null>(null)
 
-watch(isNeon, async (nextTheme, previousTheme) => {
+watch(isDark, async (nextTheme, previousTheme) => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   await nextTick()
 
   const animation = morphAnimation.value
@@ -76,8 +77,6 @@ onUnmounted(() => prefersDark.removeEventListener('change', handleSystemThemeCha
 </script>
 
 <style scoped lang="scss">
-@use "../styles/theme.scss";
-
 .theme-icon {
   overflow: visible;
 }

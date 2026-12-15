@@ -1,7 +1,7 @@
 <template>
   <div id="contain">
-    <div class="row">
-      <div class="box" v-for="bm in firstHalf" :key="bm.name"
+    <div class="row" v-for="(row, rowIndex) in rows" :key="rowIndex">
+      <div class="box" v-for="bm in row" :key="bm.name"
            :style="{ '--glow-color': bm.glowColor ?? defaultGlowColor }">
         <a
           :href="bm.href"
@@ -13,40 +13,10 @@
           <img
             v-if="bm.icon"
             class="icon"
+            :class="{ 'invert-dark': bm.invertDark }"
             :src="bm.icon"
             :alt="bm.name"
             :id="bm.id"
-            width="42"
-            height="42"
-            loading="lazy"
-            decoding="async"
-            fetchpriority="low"
-          >
-          <span
-            v-else
-            class="icon bookmark-sprite"
-            :style="getSpriteStyle(bm.spriteIndex)"
-            aria-hidden="true"
-          ></span>
-        </div>
-        <p class="url" :title="bm.title ?? bm.name">{{ bm.name }}</p>
-      </div>
-    </div>
-    <div class="row">
-      <div class="box" v-for="bm in secondHalf" :key="bm.name"
-           :style="{ '--glow-color': bm.glowColor ?? defaultGlowColor }">
-        <a
-          :href="bm.href"
-          target="_blank"
-          rel="noopener noreferrer"
-          :aria-label="`${bm.name}（新窗口打开）`"
-        ></a>
-        <div class="icon-sweep-light">
-          <img
-            v-if="bm.icon"
-            class="icon"
-            :src="bm.icon"
-            :alt="bm.name"
             width="42"
             height="42"
             loading="lazy"
@@ -77,6 +47,7 @@ interface Bookmark {
   icon?: string
   spriteIndex?: number
   glowColor?: string
+  invertDark?: boolean
 }
 
 const defaultGlowColor = '#4c8dff'
@@ -104,7 +75,8 @@ const bookmarks: Bookmark[] = [
     name: 'ChatGPT',
     href: 'https://chat.openai.com/',
     icon: './images/ChatGPT.svg',
-    glowColor: '#bcbcbc'
+    glowColor: '#bcbcbc',
+    invertDark: true
   },
   {
     name: 'Claude',
@@ -147,7 +119,8 @@ const bookmarks: Bookmark[] = [
     name: 'Github',
     href: 'https://github.com/',
     icon: './images/github.svg',
-    glowColor: '#6e40c9'
+    glowColor: '#6e40c9',
+    invertDark: true
   },
   {
     name: '乐回享',
@@ -246,8 +219,7 @@ const bookmarks: Bookmark[] = [
 ]
 
 const half = Math.ceil(bookmarks.length / 2)
-const firstHalf = computed(() => bookmarks.slice(0, half))
-const secondHalf = computed(() => bookmarks.slice(half))
+const rows = computed(() => [bookmarks.slice(0, half), bookmarks.slice(half)])
 </script>
 
 <style lang="scss" scoped>

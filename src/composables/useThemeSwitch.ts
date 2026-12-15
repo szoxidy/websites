@@ -1,48 +1,51 @@
-import {ref} from 'vue'
+import { ref } from 'vue'
 
-/* ----------------------------------------------------------
- * 1. 状态：isNeon = true ⇒ neon/light；false ⇒ dark
- * ---------------------------------------------------------- */
+const STORAGE_KEY = 'websites-theme'
+const LEGACY_KEY = 'theme'
+
 export const prefersDark = window.matchMedia('(prefers-color-scheme: dark)')
-const saved = localStorage.getItem('theme')               // "neon" | "dark" | null
-export const hasManual = ref(saved !== null)
 
-/** 计算初始主题：优先跟随系统 → 否则本地存储 */
-export const isNeon = ref<boolean>(
-    saved !== null ? saved === 'neon' : prefersDark.matches
+function readStoredTheme(): 'dark' | 'light' | null {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY)
+    if (stored === 'dark' || stored === 'light') return stored
+    // 兼容历史键（旧版语义反置：'neon' 为深色、'dark' 为浅色），只读不写回旧键
+    const legacy = localStorage.getItem(LEGACY_KEY)
+    if (legacy === 'neon') return 'dark'
+    if (legacy === 'dark') return 'light'
+  } catch {
+    // 隐私模式或存储受限时回退系统主题
+  }
+  return null
+}
+
+const initialStored = readStoredTheme()
+export const hasManual = ref(initialStored !== null)
+export const isDark = ref<boolean>(
+  initialStored !== null ? initialStored === 'dark' : prefersDark.matches
 )
 
-/* ⭐ 立刻把结果同步到 DOM，保证首屏正确配色 */
+function updateDomClasses() {
+  const root = document.documentElement
+  root.classList.toggle('dark-mode', isDark.value)
+  root.classList.toggle('light-mode', !isDark.value)
+}
+
 updateDomClasses()
 
-/* ----------------------------------------------------------
- * 2. 统一写 DOM & 本地存储
- * ---------------------------------------------------------- */
-/** 把 .light-mode / .dark-mode 写到 <html>, 供 CSS 使用 */
-function updateDomClasses() {
-    const root = document.documentElement
-    if (!isNeon.value) {
-        root.classList.add('light-mode')
-        root.classList.remove('dark-mode')
-    } else {
-        root.classList.add('dark-mode')
-        root.classList.remove('light-mode')
+export function applyTheme(dark: boolean, persist = true) {
+  isDark.value = dark
+  if (persist) {
+    try {
+      localStorage.setItem(STORAGE_KEY, dark ? 'dark' : 'light')
+    } catch {
+      // 忽略存储配额/禁用异常，保持内存态生效
     }
+    hasManual.value = true
+  }
+  updateDomClasses()
 }
 
-/** 核心：设置主题 & 存储 & 同步 DOM */
-export function applyTheme(neon: boolean, persist = true) {
-    isNeon.value = neon
-    if (persist) {
-        localStorage.setItem('theme', neon ? 'neon' : 'dark')
-        hasManual.value = true
-    }
-    updateDomClasses()
-}
-
-/* ----------------------------------------------------------
- * 3. 点击切换主题（含 View-Transition 动画）
- * ---------------------------------------------------------- */
-export function toggleNeon() {
-    applyTheme(!isNeon.value)
+export function toggleTheme() {
+  applyTheme(!isDark.value)
 }

@@ -1,5 +1,5 @@
 <template>
-  <form @submit.prevent="useSearch" class="search_bar">
+  <form @submit.prevent="handleSubmit" class="search_bar">
     <button type="submit" id="search_submit" aria-label="开始搜索">Start</button>
 
     <span class="search-field">
@@ -68,11 +68,23 @@
 </template>
 
 <script lang="ts" setup>
-import {useSearch} from '@/composables/useSearch'
-import {nextTick, ref} from 'vue'
+import { resolveSearchAction } from '@/composables/useSearch'
+import { nextTick, ref } from 'vue'
 
 const query = ref('')
 const searchInput = ref<HTMLInputElement | null>(null)
+
+function handleSubmit() {
+  const action = resolveSearchAction(query.value)
+  if (action.type === 'local-blocked') {
+    window.alert(action.message)
+    return
+  }
+  if (action.type === 'navigate') {
+    query.value = ''
+    window.location.href = action.url
+  }
+}
 
 async function clearSearch() {
   query.value = ''
@@ -83,6 +95,10 @@ async function clearSearch() {
 <style lang="scss" scoped>
 .search-field {
   position: relative;
+  display: block;
+  overflow: hidden;
+  padding-left: 5px;
+  vertical-align: middle;
 }
 
 .search-icon-button {

@@ -10,7 +10,7 @@
 $normal: url("https://asset.szoxidy.com/web/cursor/normal.cur"), auto;
 $click: url("https://asset.szoxidy.com/web/cursor/click.cur"), auto;
 $beam: url("https://asset.szoxidy.com/web/cursor/beam.cur"), auto;
-$background-color: var(--color-sys-white);
+$background-color: #ffffff;
 $box-shadow: 0 0 18px rgba(70, 70, 40, .255);
 
 * {
@@ -22,7 +22,7 @@ $box-shadow: 0 0 18px rgba(70, 70, 40, .255);
   --normal: #{$normal};
   --click: #{$click};
   --beam: #{$beam};
-  --background-color: $background-color;
+  --background-color: #{$background-color};
 }
 
 html, body {
@@ -78,7 +78,7 @@ img.smaller {
   outline: none;
   resize: none;
   font-size: 18px;
-  color: var(--color-sys-black);
+  color: #000000;
   padding: 0 20px;
   border-radius: 50px;
 }
@@ -91,7 +91,7 @@ img.smaller {
   box-shadow: 0 0 18px rgba(70, 70, 40, .255);
   animation: fadeIn 2.5s;
   -webkit-animation: fadeIn 2.5s;
-  background-color: var(--color-sys-white);
+  background-color: #ffffff;
   border-radius: 50px;
   display: table;
   vertical-align: middle;
@@ -114,12 +114,6 @@ img.smaller {
   }
 }
 
-span {
-  display: block;
-  overflow: hidden;
-  padding-left: 5px;
-  vertical-align: middle;
-}
 
 #container {
   height: 100%;

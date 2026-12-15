@@ -32,7 +32,7 @@
 
 ## ✨ 功能特性
 
-* 🎯 **智能搜索栏**：支持多种输入格式，包括网址、本地文件路径、IP地址等，自动识别并跳转
+* 🎯 **智能搜索栏**：支持网址、IP 与关键词识别跳转，并拦截浏览器不支持的本地路径直跳
 * 🌗 **主题切换**：支持浅色/深色主题，自动跟随系统设置，支持手动切换
 * ⏰ **实时时钟**：显示当前北京时间，精确到秒
 * 🔗 **书签导航**：精心整理的常用网站快捷入口，包含学习、娱乐、开发等分类
@@ -46,9 +46,8 @@
 * **构建工具**: Vite
 * **前端框架**: Vue3 (Composition API)
 * **开发语言**: TypeScript
-* **样式处理**: SCSS + TailwindCSS
+* **样式处理**: SCSS
 * **时间处理**: 浏览器原生 Intl.DateTimeFormat
-* **工具库**: @vueuse/core
 * **包管理**: pnpm
 
 ---
@@ -66,7 +65,7 @@ cd websites
 pnpm install
 
 # 本地开发
-pnpm dev  # 打开 http://localhost:5173
+pnpm dev  # 打开 http://127.0.0.1:4174
 
 # 构建生产包
 pnpm build
@@ -78,6 +77,6 @@ pnpm build
 
 如果你喜欢本项目，欢迎 🌟 star！也可分享给朋友；如有问题，请发送邮件至 [szoxidy@gmail.com](mailto:szoxidy@gmail.com)。
 
-* 访问网站：[https://www.szoxidy.com](https://www.szoxidy.com)
+* 访问网站：[https://www.szoxidy.com/websites/](https://www.szoxidy.com/websites/)
 
 > **声明**：此项目仅供学习交流，已获原作者同意，严禁用于商业用途或二次分发。
