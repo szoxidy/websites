@@ -10,8 +10,6 @@
 $normal: url("https://asset.szoxidy.com/web/cursor/normal.cur"), auto;
 $click: url("https://asset.szoxidy.com/web/cursor/click.cur"), auto;
 $beam: url("https://asset.szoxidy.com/web/cursor/beam.cur"), auto;
-$background-color: #ffffff;
-$box-shadow: 0 0 18px rgba(70, 70, 40, .255);
 
 * {
   padding: 0;
@@ -22,17 +20,14 @@ $box-shadow: 0 0 18px rgba(70, 70, 40, .255);
   --normal: #{$normal};
   --click: #{$click};
   --beam: #{$beam};
-  --background-color: #{$background-color};
 }
 
 html, body {
-  margin-top: 38px;
   height: 100%;
   width: 100%;
   overflow: auto;
   text-align: center;
   font-family: '霞鹜文楷 GB', -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Lato, Roboto, "PingFang SC", "Microsoft JhengHei", "Microsoft YaHei", sans-serif;
-  background: $background-color;
   -webkit-user-select: none;
   user-select: none;
 
@@ -78,7 +73,6 @@ img.smaller {
   outline: none;
   resize: none;
   font-size: 18px;
-  color: #000000;
   padding: 0 20px;
   border-radius: 50px;
 }
@@ -88,10 +82,8 @@ img.smaller {
 }
 
 .search_bar {
-  box-shadow: 0 0 18px rgba(70, 70, 40, .255);
   animation: fadeIn 2.5s;
   -webkit-animation: fadeIn 2.5s;
-  background-color: #ffffff;
   border-radius: 50px;
   display: table;
   vertical-align: middle;
@@ -104,7 +96,6 @@ img.smaller {
     outline: none;
     height: 40px;
     float: right;
-    color: #000;
     font-size: 16px;
     font-weight: 700;
     border: none;
@@ -142,7 +133,6 @@ img.smaller {
 }
 
 .url {
-  color: #232323;
   height: 1.5em;
   line-height: 1.5em;
   width: 72px;

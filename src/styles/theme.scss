@@ -64,12 +64,16 @@ $theme-dark: (
         current-time: #c5c5d2,
         bookmark-grid-card-bg: #1b1b1b,
         bookmark-grid-card-border: rgba(38, 38, 38, 0.7),
-        bookmark-grid-url: #000000
+        bookmark-grid-url: #e6e6e6
 );
 
 @mixin apply-theme($theme) {
+  &,
   body {
     background: map.get($theme, background);
+  }
+
+  body {
     color: map.get($theme, foreground);
     --bookmark-grid-card-bg: #{map.get($theme, bookmark-grid-card-bg)};
     --bookmark-grid-card-border: #{map.get($theme, bookmark-grid-card-border)};
@@ -96,12 +100,21 @@ $theme-dark: (
   }
 }
 
+input[type="search"]::placeholder {
+  color: currentColor;
+  opacity: .65;
+}
+
 /* 默认浅色 —— 系统光主题下直接生效 */
-@include apply-theme($theme-light);
+html {
+  @include apply-theme($theme-light);
+}
 
 /* 系统暗色 */
 @media (prefers-color-scheme: dark) {
-  @include apply-theme($theme-dark);
+  html {
+    @include apply-theme($theme-dark);
+  }
 }
 
 /* 用户手动覆盖 */
