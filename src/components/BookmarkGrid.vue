@@ -1,44 +1,40 @@
 <template>
-  <div id="contain">
-    <div class="row" v-for="(row, rowIndex) in rows" :key="rowIndex">
-      <div class="box" v-for="bm in row" :key="bm.name"
-           :style="{ '--glow-color': bm.glowColor ?? defaultGlowColor }">
-        <a
-          :href="bm.href"
-          target="_blank"
-          rel="noopener noreferrer"
-          :aria-label="`${bm.name}（新窗口打开）`"
-        ></a>
-        <div class="icon-sweep-light">
-          <img
-            v-if="bm.icon"
-            class="icon"
-            :class="{ 'invert-dark': bm.invertDark }"
-            :src="bm.icon"
-            :alt="bm.name"
-            :id="bm.id"
-            width="42"
-            height="42"
-            loading="lazy"
-            decoding="async"
-            fetchpriority="low"
-          >
-          <span
-            v-else
-            class="icon bookmark-sprite"
-            :style="getSpriteStyle(bm.spriteIndex)"
-            aria-hidden="true"
-          ></span>
-        </div>
-        <p class="url" :title="bm.title ?? bm.name">{{ bm.name }}</p>
+  <nav class="bookmark-grid" aria-label="书签">
+    <div class="box" v-for="bm in bookmarks" :key="bm.name"
+         :style="{ '--glow-color': bm.glowColor ?? defaultGlowColor }">
+      <a
+        :href="bm.href"
+        target="_blank"
+        rel="noopener noreferrer"
+        :aria-label="`${bm.name}（新窗口打开）`"
+      ></a>
+      <div class="icon-sweep-light">
+        <img
+          v-if="bm.icon"
+          class="icon"
+          :class="{ 'invert-dark': bm.invertDark }"
+          :src="bm.icon"
+          :alt="bm.name"
+          :id="bm.id"
+          width="42"
+          height="42"
+          loading="lazy"
+          decoding="async"
+          fetchpriority="low"
+        >
+        <span
+          v-else
+          class="icon bookmark-sprite"
+          :style="getSpriteStyle(bm.spriteIndex)"
+          aria-hidden="true"
+        ></span>
       </div>
+      <p class="url" :title="bm.title ?? bm.name">{{ bm.name }}</p>
     </div>
-  </div>
+  </nav>
 </template>
 
 <script lang="ts" setup>
-import {computed} from 'vue'
-
 interface Bookmark {
   id?: string
   title?: string
@@ -217,30 +213,35 @@ const bookmarks: Bookmark[] = [
     glowColor: '#3fb27f'
   }
 ]
-
-const half = Math.ceil(bookmarks.length / 2)
-const rows = computed(() => [bookmarks.slice(0, half), bookmarks.slice(half)])
 </script>
 
 <style lang="scss" scoped>
-#contain {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 25px 0;
-}
+.bookmark-grid {
+  --columns: 3;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 90px));
+  gap: 18px 14px;
+  width: fit-content;
+  margin-inline: auto;
+  padding-block: 25px;
 
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
+  @media (min-width: 40rem) {
+    --columns: 6;
+  }
+
+  @media (min-width: 60rem) {
+    --columns: 8;
+  }
+
+  @media (min-width: 84rem) {
+    --columns: 12;
+  }
 }
 
 .box {
   --glow-color: #4c8dff;
+  animation: fadeInDown 1s;
   position: relative;
-  width: 90px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -323,5 +324,7 @@ const rows = computed(() => [bookmarks.slice(0, half), bookmarks.slice(half)])
 .url {
   color: var(--bookmark-grid-url-color, #e6e6e6);
   font-size: 13px;
+  line-height: 1.5;
+  max-width: 100%;
 }
 </style>
