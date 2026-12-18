@@ -67,15 +67,7 @@ img.smaller {
 }
 
 #search_input {
-  width: 90%;
-  height: 40px;
-  background-color: transparent;
-  border: none;
-  outline: none;
-  resize: none;
   font-size: 18px;
-  padding: 0 20px;
-  border-radius: 50px;
 }
 
 .google_gif {
@@ -85,24 +77,24 @@ img.smaller {
 .search_bar {
   animation: fadeIn 2.5s;
   -webkit-animation: fadeIn 2.5s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 46px;
   border-radius: 50px;
-  display: table;
-  vertical-align: middle;
-  width: 80%;
-  max-width: 400px;
-  height: 40px;
-  margin: 15px auto;
+  margin: 15px 0;
+  padding: 0 5px;
 
   #search_submit {
-    outline: none;
-    height: 40px;
-    float: right;
-    font-size: 16px;
-    font-weight: 700;
-    border: none;
-    border-radius: 50%;
-    background: transparent !important;
-    padding: 0 13px;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+    padding: 0;
   }
 }
 

@@ -69,16 +69,22 @@ const bookmarks: Bookmark[] = [
   {
     id: 'ChatGPT',
     name: 'ChatGPT',
-    href: 'https://chat.openai.com/',
+    href: 'https://chatgpt.com/',
     icon: './images/ChatGPT.svg',
     glowColor: '#bcbcbc',
     invertDark: true
   },
   {
-    name: 'Claude',
-    href: 'https://claude.ai/',
-    icon: './images/Claude.svg',
-    glowColor: '#d97757'
+    name: 'DeepSeek',
+    href: 'https://chat.deepseek.com/',
+    icon: './images/deepseek.svg',
+    glowColor: '#4d6bfe'
+  },
+  {
+    name: 'Gemini',
+    href: 'https://gemini.google.com/',
+    icon: './images/gemini.svg',
+    glowColor: '#4e8cff'
   },
   {
     name: '哔哩哔哩',
@@ -87,28 +93,46 @@ const bookmarks: Bookmark[] = [
     glowColor: '#f25d8e'
   },
   {
-    name: '超星学习通',
-    href: 'https://i.chaoxing.com/',
-    spriteIndex: 1,
-    glowColor: '#d40423'
+    name: 'YouTube',
+    href: 'https://www.youtube.com/',
+    spriteIndex: 9,
+    glowColor: '#ff0000'
+  },
+  {
+    name: 'X',
+    href: 'https://x.com/',
+    icon: './images/x.svg',
+    glowColor: '#9ca3af'
+  },
+  {
+    name: '抖音',
+    href: 'https://www.douyin.com/',
+    icon: './images/douyin.png',
+    glowColor: '#fe2c55'
+  },
+  {
+    name: '小红书',
+    href: 'https://www.xiaohongshu.com/',
+    icon: './images/xiaohongshu.png',
+    glowColor: '#ff2442'
+  },
+  {
+    name: '知乎',
+    href: 'https://www.zhihu.com/',
+    spriteIndex: 17,
+    glowColor: '#056de8'
   },
   {
     name: 'Translate',
-    href: 'https://translate.google.com',
+    href: 'https://translate.google.com/',
     spriteIndex: 2,
     glowColor: '#4c8cf4'
   },
   {
-    name: '布谷',
-    href: 'https://www.bugutv.vip/',
-    spriteIndex: 3,
-    glowColor: '#ffb224'
-  },
-  {
-    name: 'Wikipedia',
-    href: 'https://zh.wikipedia.org/',
-    spriteIndex: 4,
-    glowColor: '#a3a3a3'
+    name: 'Google Mail',
+    href: 'https://mail.google.com/',
+    spriteIndex: 8,
+    glowColor: '#ff5f52'
   },
   {
     id: 'Github',
@@ -119,16 +143,17 @@ const bookmarks: Bookmark[] = [
     invertDark: true
   },
   {
-    name: '乐回享',
-    href: 'https://8lhx.com/',
-    spriteIndex: 5,
-    glowColor: '#f3f39f'
+    name: 'Vercel',
+    href: 'https://vercel.com/',
+    icon: './images/vercel.svg',
+    glowColor: '#a3a3a3',
+    invertDark: true
   },
   {
-    name: 'XDA',
-    href: 'https://forum.xda-developers.com/mi-5',
-    spriteIndex: 6,
-    glowColor: '#f59714'
+    name: 'Cloudflare',
+    href: 'https://dash.cloudflare.com/',
+    icon: './images/cloudflare.svg',
+    glowColor: '#f38020'
   },
   {
     title: 'Tencent Cloud',
@@ -138,66 +163,17 @@ const bookmarks: Bookmark[] = [
     glowColor: '#0098ff'
   },
   {
-    name: 'Google Mail',
-    href: 'https://mail.google.com/',
-    spriteIndex: 8,
-    glowColor: '#ff5f52'
+    name: 'MDN',
+    href: 'https://developer.mozilla.org/',
+    icon: './images/mdn.svg',
+    glowColor: '#83d0f2',
+    invertDark: true
   },
   {
-    name: 'Youtube',
-    href: 'https://m.youtube.com/',
-    spriteIndex: 9,
-    glowColor: '#ff0000'
-  },
-  {
-    title: 'Tutorial Kart',
-    name: 'Tutorial Kart',
-    href: 'https://www.tutorialkart.com/',
-    spriteIndex: 10,
-    glowColor: '#a855f7'
-  },
-  {
-    name: 'LanZou',
-    href: 'https://pc.woozooo.com/',
-    spriteIndex: 11,
-    glowColor: '#a4fc5a'
-  },
-  {
-    name: 'MIUI',
-    href: 'https://www.miui.com/',
-    spriteIndex: 12,
-    glowColor: '#ff6a00'
-  },
-  {
-    name: '酷安',
-    href: 'https://www.coolapk.com/',
-    spriteIndex: 13,
-    glowColor: '#0f9d58'
-  },
-  {
-    name: '菜鸟教程',
-    href: 'https://www.runoob.com/',
-    spriteIndex: 14,
-    glowColor: '#35c946'
-  },
-  {
-    title: 'Android 社区',
-    name: 'Android 社区',
-    href: 'https://www.androidos.net.cn/',
-    spriteIndex: 15,
-    glowColor: '#3ddc84'
-  },
-  {
-    name: 'W3schools',
-    href: 'https://www.w3school.com.cn/',
-    spriteIndex: 16,
-    glowColor: '#cc2c34'
-  },
-  {
-    name: '知乎',
-    href: 'https://www.zhihu.com/',
-    spriteIndex: 17,
-    glowColor: '#056de8'
+    name: 'Vue',
+    href: 'https://cn.vuejs.org/',
+    spriteIndex: 19,
+    glowColor: '#3fb27f'
   },
   {
     title: 'Stack Overflow',
@@ -207,10 +183,34 @@ const bookmarks: Bookmark[] = [
     glowColor: '#f48024'
   },
   {
-    name: 'Vue',
-    href: 'https://cn.vuejs.org/',
-    spriteIndex: 19,
-    glowColor: '#3fb27f'
+    name: 'Wikipedia',
+    href: 'https://zh.wikipedia.org/',
+    spriteIndex: 4,
+    glowColor: '#a3a3a3'
+  },
+  {
+    name: '布谷',
+    href: 'https://www.bugutv.vip/',
+    spriteIndex: 3,
+    glowColor: '#ffb224'
+  },
+  {
+    name: 'LanZou',
+    href: 'https://pc.woozooo.com/',
+    spriteIndex: 11,
+    glowColor: '#a4fc5a'
+  },
+  {
+    name: 'Figma',
+    href: 'https://www.figma.com/',
+    icon: './images/figma.svg',
+    glowColor: '#a259ff'
+  },
+  {
+    name: 'Wallhaven',
+    href: 'https://wallhaven.cc/',
+    icon: './images/wallhaven.svg',
+    glowColor: '#5cc8ff'
   }
 ]
 </script>
@@ -285,7 +285,11 @@ const bookmarks: Bookmark[] = [
   height: 42px;
   -webkit-user-select: none;
   user-select: none;
-  filter: drop-shadow(0 0 0.8rem color-mix(in srgb, var(--glow-color) 40%, transparent))
+  filter: drop-shadow(0 0 0.8rem color-mix(in srgb, var(--glow-color) 40%, transparent));
+}
+
+.icon-sweep-light img.icon.invert-dark {
+  filter: var(--icon-invert-filter) drop-shadow(0 0 0.8rem color-mix(in srgb, var(--glow-color) var(--icon-glow-alpha, 40%), transparent));
 }
 
 .bookmark-sprite {
@@ -326,5 +330,8 @@ const bookmarks: Bookmark[] = [
   font-size: 13px;
   line-height: 1.5;
   max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 </style>

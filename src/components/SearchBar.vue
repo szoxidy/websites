@@ -1,140 +1,459 @@
 <template>
-  <form @submit.prevent="handleSubmit" class="search_bar">
-    <button type="submit" id="search_submit" aria-label="开始搜索">Start</button>
-
-    <span class="search-field">
-      <button class="search-icon-button" type="submit" aria-label="开始搜索">
-        <svg
-          class="search-icon"
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <path d="m21 21-4.34-4.34" />
-          <circle cx="11" cy="11" r="8" />
-        </svg>
-      </button>
-      <label class="sr-only" for="search_input">搜索内容或网址</label>
-      <input
-        ref="searchInput"
-        v-model="query"
-        class="search"
-        id="search_input"
-        maxlength="2048"
-        type="search"
-        autocomplete="off"
-        autofocus
-        enterkeyhint="go"
-        spellcheck="false"
-        placeholder="请输入内容或网址"
-        @keydown.esc.prevent="clearSearch"
-      >
+  <div ref="searchShell" class="search-shell">
+    <form @submit.prevent="handleSubmit" class="search_bar">
       <button
-        v-show="query"
-        class="search-clear-button"
+        class="provider-chip"
         type="button"
-        aria-label="清除搜索内容"
-        title="清除搜索内容"
-        @click="clearSearch"
+        :aria-expanded="panelOpen"
+        aria-haspopup="listbox"
+        @click="togglePanel"
       >
-        <svg
-          class="clear-icon"
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+        <img
+          class="provider-icon"
+          :class="{ 'invert-dark': currentProvider.invertDark }"
+          :src="currentProvider.icon"
+          alt=""
+          width="16"
+          height="16"
           aria-hidden="true"
-          focusable="false"
         >
-          <path d="M18 6 6 18" />
-          <path d="m6 6 12 12" />
+        <span class="provider-name">{{ currentProvider.name }}</span>
+        <svg class="provider-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+          <path d="m2.5 4.5 3.5 3 3.5-3" />
         </svg>
       </button>
-    </span>
-  </form>
+
+      <span class="search-field">
+        <label class="sr-only" for="search_input">搜索内容或网址</label>
+        <input
+          ref="searchInput"
+          v-model="query"
+          class="search"
+          id="search_input"
+          maxlength="2048"
+          type="search"
+          autocomplete="off"
+          autofocus
+          enterkeyhint="go"
+          spellcheck="false"
+          :placeholder="searchPlaceholder"
+          @keydown="handleInputKeydown"
+        >
+        <span v-if="triggerProvider && !activeProvider" class="search-hint" aria-live="polite">
+          Tab {{ triggerProvider.group === 'ai' ? '问' : '搜' }} {{ triggerProvider.name }}
+        </span>
+        <button
+          v-show="query"
+          class="search-clear-button"
+          type="button"
+          aria-label="清除搜索内容"
+          title="清除搜索内容"
+          @click="clearSearch"
+        >
+          <svg
+            class="clear-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </span>
+      <button type="submit" id="search_submit" aria-label="开始搜索">Start</button>
+    </form>
+
+    <div v-if="panelOpen" class="provider-panel" role="listbox" aria-label="选择搜索方式">
+      <input
+        ref="panelFilterInput"
+        v-model="panelQuery"
+        class="provider-filter"
+        type="search"
+        placeholder="输入名称或别名筛选"
+        aria-label="筛选搜索方式"
+        @keydown="handlePanelKeydown"
+      >
+      <div v-for="group in filteredGroups" :key="group.key" class="provider-group">
+        <p class="provider-group-title">{{ group.label }}</p>
+        <button
+          v-for="provider in group.providers"
+          :key="provider.key"
+          class="provider-option"
+          :class="{ highlighted: highlightedProvider?.key === provider.key }"
+          type="button"
+          role="option"
+          :aria-selected="highlightedProvider?.key === provider.key"
+          @mouseenter="highlightedIndex = flatFilteredProviders.findIndex(item => item.key === provider.key)"
+          @click="selectProvider(provider)"
+        >
+          <img
+            class="provider-icon option-icon"
+            :class="{ 'invert-dark': provider.invertDark }"
+            :src="provider.icon"
+            alt=""
+            width="18"
+            height="18"
+            loading="lazy"
+            aria-hidden="true"
+          >
+          <span class="provider-option-name">{{ provider.name }}</span>
+          <small>{{ provider.key }}</small>
+        </button>
+      </div>
+      <p v-if="flatFilteredProviders.length === 0" class="provider-empty">没有匹配的搜索方式</p>
+    </div>
+
+    <p v-if="notice" class="search-notice" role="status">{{ notice }}</p>
+  </div>
 </template>
 
 <script lang="ts" setup>
-import { resolveSearchAction } from '@/composables/useSearch'
-import { nextTick, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import {
+  findTriggerProvider,
+  resolveSearchAction,
+  SEARCH_PROVIDERS,
+  type SearchProvider,
+  type SearchProviderGroup
+} from '@/composables/useSearch'
 
+const STORAGE_KEY = 'websites-search-engine'
+const defaultEngine = ref(readStoredEngine())
+const activeProvider = ref<SearchProvider | null>(null)
 const query = ref('')
+const panelQuery = ref('')
+const panelOpen = ref(false)
+const highlightedIndex = ref(0)
+const notice = ref('')
 const searchInput = ref<HTMLInputElement | null>(null)
+const panelFilterInput = ref<HTMLInputElement | null>(null)
+const searchShell = ref<HTMLElement | null>(null)
+let lastTabAt = 0
+let noticeTimer: ReturnType<typeof setTimeout> | undefined
 
-function handleSubmit() {
-  const action = resolveSearchAction(query.value)
+const providerGroups: Array<{ key: SearchProviderGroup; label: string; providers: SearchProvider[] }> = [
+  { key: 'searchEngine', label: '搜索引擎', providers: SEARCH_PROVIDERS.searchEngine },
+  { key: 'site', label: '站内搜索', providers: SEARCH_PROVIDERS.site },
+  { key: 'ai', label: 'AI', providers: SEARCH_PROVIDERS.ai }
+]
+
+const currentProvider = computed(() => activeProvider.value ?? defaultEngine.value)
+const searchPlaceholder = computed(() => {
+  if (!activeProvider.value) return '请输入内容或网址'
+  return `${activeProvider.value.group === 'ai' ? '问' : '搜'} ${activeProvider.value.name}`
+})
+const triggerProvider = computed(() => findTriggerProvider(query.value))
+const filteredGroups = computed(() => {
+  const filter = panelQuery.value.trim().toLocaleLowerCase()
+  return providerGroups
+    .map(group => ({
+      ...group,
+      providers: group.providers.filter(provider => {
+        if (!filter) return true
+        return [provider.key, provider.name, ...provider.aliases]
+          .some(value => value.toLocaleLowerCase().includes(filter))
+      })
+    }))
+    .filter(group => group.providers.length > 0)
+})
+const flatFilteredProviders = computed(() => filteredGroups.value.flatMap(group => group.providers))
+const highlightedProvider = computed(() => flatFilteredProviders.value[highlightedIndex.value])
+
+watch(panelQuery, () => {
+  highlightedIndex.value = 0
+})
+
+function readStoredEngine(): SearchProvider {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY)
+    return SEARCH_PROVIDERS.searchEngine.find(provider => provider.key === stored) ?? SEARCH_PROVIDERS.searchEngine[0]
+  } catch {
+    return SEARCH_PROVIDERS.searchEngine[0]
+  }
+}
+
+function persistEngine(provider: SearchProvider) {
+  try {
+    localStorage.setItem(STORAGE_KEY, provider.key)
+  } catch {
+    return
+  }
+}
+
+function focusSearch() {
+  nextTick(() => searchInput.value?.focus())
+}
+
+function openPanel() {
+  panelOpen.value = true
+  panelQuery.value = ''
+  highlightedIndex.value = 0
+  nextTick(() => panelFilterInput.value?.focus())
+}
+
+function closePanel() {
+  panelOpen.value = false
+  panelQuery.value = ''
+}
+
+function togglePanel() {
+  if (panelOpen.value) {
+    closePanel()
+    focusSearch()
+  } else {
+    openPanel()
+  }
+}
+
+function selectProvider(provider: SearchProvider) {
+  if (provider.group === 'searchEngine') {
+    defaultEngine.value = provider
+    persistEngine(provider)
+    activeProvider.value = null
+  } else {
+    activeProvider.value = provider
+  }
+  query.value = ''
+  closePanel()
+  focusSearch()
+}
+
+function lockTriggerProvider() {
+  if (!triggerProvider.value) return
+  selectProvider(triggerProvider.value)
+}
+
+function handleInputKeydown(event: KeyboardEvent) {
+  if (event.key === 'Tab') {
+    const now = Date.now()
+    if (triggerProvider.value && !activeProvider.value) {
+      event.preventDefault()
+      lockTriggerProvider()
+      lastTabAt = 0
+    } else if (!query.value) {
+      event.preventDefault()
+      if (now - lastTabAt <= 700) {
+        openPanel()
+        lastTabAt = 0
+      } else {
+        lastTabAt = now
+      }
+    } else {
+      lastTabAt = now
+    }
+    return
+  }
+
+  if (event.key === 'Escape') {
+    event.preventDefault()
+    if (panelOpen.value) {
+      closePanel()
+      focusSearch()
+    } else if (query.value) {
+      clearSearch()
+    }
+    return
+  }
+
+  if (event.key === 'Backspace' && !query.value && activeProvider.value) {
+    event.preventDefault()
+    activeProvider.value = null
+  }
+}
+
+function handlePanelKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape') {
+    event.preventDefault()
+    closePanel()
+    focusSearch()
+    return
+  }
+
+  if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
+    event.preventDefault()
+    const count = flatFilteredProviders.value.length
+    if (count === 0) return
+    const columns = window.matchMedia('(max-width: 560px)').matches ? 3 : 4
+    const offset = event.key === 'ArrowUp'
+      ? -columns
+      : event.key === 'ArrowDown'
+        ? columns
+        : event.key === 'ArrowLeft'
+          ? -1
+          : 1
+    highlightedIndex.value = (highlightedIndex.value + offset + count * 2) % count
+    return
+  }
+
+  if (event.key === 'Enter' && highlightedProvider.value) {
+    event.preventDefault()
+    selectProvider(highlightedProvider.value)
+  }
+}
+
+function showNotice(message: string) {
+  notice.value = message
+  if (noticeTimer) clearTimeout(noticeTimer)
+  noticeTimer = setTimeout(() => {
+    notice.value = ''
+  }, 2200)
+}
+
+async function handleSubmit() {
+  const action = resolveSearchAction(query.value, activeProvider.value, defaultEngine.value.key)
+  if (action.type === 'noop') return
   if (action.type === 'local-blocked') {
     window.alert(action.message)
     return
   }
-  if (action.type === 'navigate') {
+  if (action.type === 'copy-and-open') {
+    let copied = true
+    try {
+      await navigator.clipboard.writeText(action.text)
+    } catch {
+      copied = false
+    }
+    window.open(action.url, '_blank', 'noopener,noreferrer')
+    showNotice(copied ? `已复制问题，正在打开 ${action.providerName}` : `已打开 ${action.providerName}，请手动输入问题`)
     query.value = ''
-    window.location.href = action.url
+    activeProvider.value = null
+    focusSearch()
+    return
+  }
+
+  query.value = ''
+  window.location.href = action.url
+}
+
+function clearSearch() {
+  query.value = ''
+  focusSearch()
+}
+
+function handleDocumentClick(event: MouseEvent) {
+  if (panelOpen.value && searchShell.value && !searchShell.value.contains(event.target as Node)) {
+    closePanel()
   }
 }
 
-async function clearSearch() {
-  query.value = ''
-  await nextTick()
-  searchInput.value?.focus()
-}
+onMounted(() => document.addEventListener('click', handleDocumentClick))
+onUnmounted(() => {
+  document.removeEventListener('click', handleDocumentClick)
+  if (noticeTimer) clearTimeout(noticeTimer)
+})
 </script>
+
 <style lang="scss" scoped>
+.search-shell {
+  position: relative;
+  width: min(92vw, 560px);
+  margin-inline: auto;
+}
+
 .search-field {
   position: relative;
   display: block;
+  min-width: 0;
+  flex: 1;
   overflow: hidden;
-  padding-left: 5px;
-  vertical-align: middle;
 }
 
-.search-icon-button {
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  left: 6px;
-  display: flex;
+.provider-chip,
+.provider-option,
+.provider-filter {
+  font: inherit;
+}
+
+.provider-chip {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 40px;
-  padding: 0;
-  color: currentColor;
-  border: 0;
-  background: transparent;
-  cursor: var(--normal) !important;
+  gap: 7px;
+  flex: 0 0 auto;
+  min-width: 92px;
+  height: 34px;
+  padding: 0 10px;
+  color: inherit;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  cursor: var(--click);
 }
 
-.search-icon {
-  width: 20px;
-  height: 20px;
-  opacity: .72;
+.provider-name {
+  overflow: hidden;
+  max-width: 86px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.provider-chevron {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  opacity: .65;
+}
+
+.provider-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  object-fit: contain;
+  border-radius: 4px;
   pointer-events: none;
+
+  &.invert-dark {
+    filter: var(--icon-invert-filter, invert(0));
+  }
+
+  &.option-icon {
+    width: 18px;
+    height: 18px;
+    flex-basis: 18px;
+  }
 }
 
 #search_input {
   box-sizing: border-box;
   width: 100%;
-  padding-left: 50px;
-  padding-right: 44px;
+  height: 46px;
+  padding: 0 44px 0 8px;
+  background: transparent;
+  border: 0;
+  outline: 0;
 
   &::-webkit-search-cancel-button {
     appearance: none;
     -webkit-appearance: none;
   }
+}
+
+.search-hint {
+  position: absolute;
+  top: 50%;
+  right: 42px;
+  transform: translateY(-50%);
+  max-width: 44%;
+  overflow: hidden;
+  color: currentColor;
+  font-size: 12px;
+  opacity: .55;
+  pointer-events: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .search-clear-button {
@@ -146,7 +465,7 @@ async function clearSearch() {
   align-items: center;
   justify-content: center;
   width: 40px;
-  height: 40px;
+  height: 46px;
   padding: 0;
   color: currentColor;
   border: 0;
@@ -171,6 +490,109 @@ async function clearSearch() {
   width: 18px;
   height: 18px;
   pointer-events: none;
+}
+
+.provider-panel {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 8px);
+  left: 0;
+  width: min(92vw, 560px);
+  max-height: min(70vh, 460px);
+  padding: 12px;
+  overflow: auto;
+  scrollbar-width: none;
+  color: inherit;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  border-radius: 18px;
+  background: var(--provider-panel-background, rgba(255, 255, 255, .96));
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .16);
+  backdrop-filter: blur(14px);
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.provider-filter {
+  width: 100%;
+  height: 34px;
+  padding: 0 11px;
+  color: inherit;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 10px;
+  outline: 0;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+}
+
+.provider-group {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.provider-group-title {
+  grid-column: 1 / -1;
+  margin: 0 8px 5px;
+  color: currentColor;
+  font-size: 12px;
+  opacity: .58;
+  text-align: left;
+}
+
+.provider-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  padding: 6px 7px;
+  color: inherit;
+  font-size: 13.5px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  cursor: var(--click);
+  text-align: left;
+
+  .provider-option-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &:hover,
+  &.highlighted {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+
+  small {
+    margin-left: auto;
+    flex: 0 0 auto;
+    font-size: 10.5px;
+    opacity: .42;
+  }
+}
+
+@media (max-width: 560px) {
+  .provider-group {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.provider-empty,
+.search-notice {
+  margin: 9px 0 0;
+  color: currentColor;
+  font-size: 12px;
+  opacity: .65;
+}
+
+.search-notice {
+  text-align: center;
 }
 
 .sr-only {

@@ -47,6 +47,9 @@ $theme-light: (
         url: #000000,
         bar-background: rgba(255, 255, 255, 1),
         bar-shadow: 0 0 18px rgba(70, 70, 40, .255),
+        provider-panel-background: rgba(255, 255, 255, .96),
+        icon-invert-filter: invert(0),
+        icon-glow-alpha: 40%,
         submit: #000000,
         current-time: #2c3e50,
         bookmark-grid-card-bg: #efefef,
@@ -60,6 +63,9 @@ $theme-dark: (
         url: rgb(190, 190, 190),
         bar-background: rgba(26, 26, 26, 1),
         bar-shadow: 0 0 18px rgba(255, 255, 255, .30),
+        provider-panel-background: rgba(26, 26, 26, .96),
+        icon-invert-filter: invert(1),
+        icon-glow-alpha: 80%,
         submit: rgb(197, 197, 210),
         current-time: #c5c5d2,
         bookmark-grid-card-bg: #1b1b1b,
@@ -79,6 +85,9 @@ $theme-dark: (
     --bookmark-grid-card-border: #{map.get($theme, bookmark-grid-card-border)};
     --bookmark-grid-url-color: #{map.get($theme, bookmark-grid-url)};
     --current-time-color: #{map.get($theme, current-time)};
+    --provider-panel-background: #{map.get($theme, provider-panel-background)};
+    --icon-invert-filter: #{map.get($theme, icon-invert-filter)};
+    --icon-glow-alpha: #{map.get($theme, icon-glow-alpha)};
   }
 
   input[type="text"],
@@ -119,22 +128,9 @@ html {
 
 /* 用户手动覆盖 */
 html.light-mode {
-  .invert-dark,
-  #Github,
-  #ChatGPT {
-    filter: drop-shadow(0 0 0.8rem color-mix(in srgb, var(--glow-color) 40%, transparent));
-  }
-
   @include apply-theme($theme-light);
 }
 
 html.dark-mode {
-  .invert-dark,
-  #Github,
-  #ChatGPT {
-    filter: invert(1) drop-shadow(0 0 0.8rem color-mix(in srgb, var(--glow-color) 80%, transparent));
-    pointer-events: none;
-  }
-
   @include apply-theme($theme-dark);
 }
