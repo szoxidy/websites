@@ -412,7 +412,7 @@ onUnmounted(() => {
   height: 16px;
   flex: 0 0 16px;
   object-fit: contain;
-  border-radius: 4px;
+  border-radius: 23%;
   pointer-events: none;
 
   &.invert-dark {

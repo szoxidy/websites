@@ -283,6 +283,7 @@ const bookmarks: Bookmark[] = [
 .icon-sweep-light img.icon {
   width: 42px;
   height: 42px;
+  border-radius: 23%;
   -webkit-user-select: none;
   user-select: none;
   filter: drop-shadow(0 0 0.8rem color-mix(in srgb, var(--glow-color) 40%, transparent));
