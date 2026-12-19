@@ -69,7 +69,13 @@
           </svg>
         </button>
       </span>
-      <button type="submit" id="search_submit" aria-label="开始搜索">Start</button>
+      <button type="submit" id="search_submit" aria-label="搜索">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <circle cx="10.5" cy="10.5" r="7" />
+          <path d="m16 16 5 5" />
+        </svg>
+      </button>
     </form>
 
     <div v-if="panelOpen" class="provider-panel" role="listbox" aria-label="选择搜索方式">
@@ -355,16 +361,16 @@ onUnmounted(() => {
 <style lang="scss" scoped>
 .search-shell {
   position: relative;
-  width: min(92vw, 560px);
+  width: min(100%, 560px);
   margin-inline: auto;
 }
 
 .search-field {
   position: relative;
-  display: block;
+  display: flex;
+  align-items: center;
   min-width: 0;
   flex: 1;
-  overflow: hidden;
 }
 
 .provider-chip,
@@ -373,19 +379,38 @@ onUnmounted(() => {
   font: inherit;
 }
 
-.provider-chip {
+.provider-chip,
+#search_submit {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
   flex: 0 0 auto;
-  min-width: 92px;
   height: 34px;
-  padding: 0 10px;
   color: inherit;
   border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
   border-radius: 999px;
   background: color-mix(in srgb, currentColor 5%, transparent);
   cursor: var(--click);
+}
+
+.provider-chip {
+  gap: 7px;
+  min-width: 92px;
+  padding: 0 10px;
+}
+
+#search_submit {
+  justify-content: center;
+  width: 34px;
+  transition: background-color .18s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: color-mix(in srgb, currentColor 10%, transparent);
+  }
+
+  &:active {
+    background-color: color-mix(in srgb, currentColor 16%, transparent);
+  }
 }
 
 .provider-name {
@@ -427,10 +452,10 @@ onUnmounted(() => {
 }
 
 #search_input {
-  box-sizing: border-box;
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   height: 46px;
-  padding: 0 44px 0 8px;
+  padding: 0 8px;
   background: transparent;
   border: 0;
   outline: 0;
@@ -442,10 +467,6 @@ onUnmounted(() => {
 }
 
 .search-hint {
-  position: absolute;
-  top: 50%;
-  right: 42px;
-  transform: translateY(-50%);
   max-width: 44%;
   overflow: hidden;
   color: currentColor;
@@ -457,14 +478,10 @@ onUnmounted(() => {
 }
 
 .search-clear-button {
-  position: absolute;
-  z-index: 2;
-  top: 0;
-  right: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
+  flex: 0 0 40px;
   height: 46px;
   padding: 0;
   color: currentColor;
@@ -497,7 +514,7 @@ onUnmounted(() => {
   z-index: 5;
   top: calc(100% + 8px);
   left: 0;
-  width: min(92vw, 560px);
+  width: 100%;
   max-height: min(70vh, 460px);
   padding: 12px;
   overflow: auto;
@@ -578,6 +595,13 @@ onUnmounted(() => {
 }
 
 @media (max-width: 560px) {
+  .search-hint {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 8px;
+    max-width: calc(100% - 8px);
+  }
+
   .provider-group {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

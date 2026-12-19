@@ -4,13 +4,6 @@
 @use '@/styles/cursor.scss';
 @use '@/styles/font.scss';
 
-//$normal: default;
-//$click: click;
-//$beam: text;
-$normal: url("https://asset.szoxidy.com/web/cursor/normal.cur"), auto;
-$click: url("https://asset.szoxidy.com/web/cursor/click.cur"), auto;
-$beam: url("https://asset.szoxidy.com/web/cursor/beam.cur"), auto;
-
 *, *::before, *::after {
   box-sizing: border-box;
   padding: 0;
@@ -18,9 +11,9 @@ $beam: url("https://asset.szoxidy.com/web/cursor/beam.cur"), auto;
 }
 
 :root {
-  --normal: #{$normal};
-  --click: #{$click};
-  --beam: #{$beam};
+  --normal: url("../assets/cursors/normal.cur"), auto;
+  --click: url("../assets/cursors/click.cur"), pointer;
+  --beam: url("../assets/cursors/beam.cur"), text;
 }
 
 html, body {
@@ -85,19 +78,7 @@ img.smaller {
   border-radius: 50px;
   margin: 15px 0;
   padding: 0 5px;
-
-  #search_submit {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-    padding: 0;
-  }
 }
-
 
 #container {
   min-height: 100vh;
