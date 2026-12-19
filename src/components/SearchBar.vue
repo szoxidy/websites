@@ -1,7 +1,8 @@
 <template>
-  <div ref="searchShell" class="search-shell">
+  <div class="search-shell">
     <form @submit.prevent="handleSubmit" class="search_bar">
       <button
+        ref="providerChip"
         class="provider-chip"
         type="button"
         :aria-expanded="panelOpen"
@@ -78,7 +79,14 @@
       </button>
     </form>
 
-    <div v-if="panelOpen" class="provider-panel" role="listbox" aria-label="选择搜索方式">
+    <div
+      v-if="panelOpen"
+      ref="providerPanel"
+      class="provider-panel"
+      role="listbox"
+      aria-label="选择搜索方式"
+      @keydown="handlePanelKeydown"
+    >
       <input
         ref="panelFilterInput"
         v-model="panelQuery"
@@ -86,7 +94,6 @@
         type="search"
         placeholder="输入名称或别名筛选"
         aria-label="筛选搜索方式"
-        @keydown="handlePanelKeydown"
       >
       <div v-for="group in filteredGroups" :key="group.key" class="provider-group">
         <p class="provider-group-title">{{ group.label }}</p>
@@ -142,7 +149,8 @@ const highlightedIndex = ref(0)
 const notice = ref('')
 const searchInput = ref<HTMLInputElement | null>(null)
 const panelFilterInput = ref<HTMLInputElement | null>(null)
-const searchShell = ref<HTMLElement | null>(null)
+const providerPanel = ref<HTMLElement | null>(null)
+const providerChip = ref<HTMLButtonElement | null>(null)
 let lastTabAt = 0
 let noticeTimer: ReturnType<typeof setTimeout> | undefined
 
@@ -239,7 +247,7 @@ function lockTriggerProvider() {
 }
 
 function handleInputKeydown(event: KeyboardEvent) {
-  if (event.key === 'Tab') {
+  if (event.key === 'Tab' && !event.shiftKey) {
     const now = Date.now()
     if (triggerProvider.value && !activeProvider.value) {
       event.preventDefault()
@@ -283,6 +291,8 @@ function handlePanelKeydown(event: KeyboardEvent) {
     focusSearch()
     return
   }
+
+  if (event.target !== panelFilterInput.value) return
 
   if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
     event.preventDefault()
@@ -346,7 +356,13 @@ function clearSearch() {
 }
 
 function handleDocumentClick(event: MouseEvent) {
-  if (panelOpen.value && searchShell.value && !searchShell.value.contains(event.target as Node)) {
+  const target = event.target as Node | null
+  if (
+    panelOpen.value
+    && target
+    && !providerPanel.value?.contains(target)
+    && !providerChip.value?.contains(target)
+  ) {
     closePanel()
   }
 }
