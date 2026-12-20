@@ -1,82 +1,60 @@
 # <h4 align="right"><strong>简体中文 | </strong><a href="README_EN.md">English</a></h4>
 
-<p align="center">
-  <img src="https://q1.qlogo.cn/g?b=qq&nk=2847005463&s=640" width="138" alt="Logo" />
-</p>
-
-<h1 align="center">Szoxidy</h1>
-<p align="center"><strong>欢迎来到我的个人导航网站</strong></p>
-
-<div align="center">
-  <a href="https://t.me/szoxidy" target="_blank">
-    <img alt="Telegram" src="https://img.shields.io/badge/chat-telegram-blueviolet?style=flat-square&logo=Telegram" />
-  </a>
-  <a href="https://blog.szoxidy.com/" target="_blank">
-        <img alt="See" src="https://img.shields.io/badge/see-Szoxidy Blog-ff69b4">
-    </a>
-</div>
-
----
-
-## 🖥️ 预览图
+<h1 align="center">Szoxidy Websites</h1>
+<p align="center"><strong>简洁轻量的个人起始页与常用网站导航</strong></p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/szoxidy/CDN/main/web/common/image/light-mode.png" alt="index" width="800"/>
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/szoxidy/CDN/main/web/common/image/dark-mode.png" alt="index" width="800"/>
+  <a href="https://www.szoxidy.com/websites/">在线访问</a> ·
+  <a href="https://www.szoxidy.com/">个人主页</a> ·
+  <a href="https://blog.szoxidy.com/">博客</a>
 </p>
 
 ---
 
-## ✨ 功能特性
+## 预览
 
-* 🎯 **智能搜索栏**：支持网址、IP 与关键词识别跳转，并拦截浏览器不支持的本地路径直跳
-* 🌗 **主题切换**：支持浅色/深色主题，自动跟随系统设置，支持手动切换
-* ⏰ **实时时钟**：显示当前北京时间，精确到秒
-* 🔗 **书签导航**：精心整理的常用网站快捷入口，包含学习、娱乐、开发等分类
-* 📱 **响应式设计**：完美适配移动端与桌面端
-*  ⚡ **高性能**：基于 Vue 3 Composition API，使用 Vite 构建，快速加载
+![浅色模式预览](.github/previews/light-mode.webp)
+
+![深色模式预览](.github/previews/dark-mode.webp)
 
 ---
 
-## 🛠️ 技术栈
+## 功能特性
 
-* **构建工具**: Vite
-* **前端框架**: Vue3 (Composition API)
-* **开发语言**: TypeScript
-* **样式处理**: SCSS
-* **时间处理**: 浏览器原生 Intl.DateTimeFormat
-* **包管理**: pnpm
+- **多引擎快捷搜索**：默认 Bing，支持在搜索框输入引擎关键词（如 `google`、`deepseek`、`github`、`bilibili` 等）后按 `Tab` 快速切换目标，支持 `Shift+Tab` 反向切换、`Esc` / 点击空白处关闭面板，保留右侧可点击搜索按钮；支持网址、IP 识别直跳与本地路径安全拦截。
+- **双色主题**：浅色 / 深色模式支持跟随系统与手动切换，图标与面板状态完整适配。
+- **实时时钟**：基于浏览器原生 `Intl.DateTimeFormat` 显示北京时间，精确到秒。
+- **常用书签网格**：精选日常高频入口（AI、开发、云托管、社交与工具），图标与光标资源（`.cur`）全部本地托管，无外部渲染阻塞。
+- **双端适配**：桌面与移动端响应式布局，无外部运行时依赖。
 
 ---
 
-## 🚀 安装和使用
+## 技术栈
 
-1. 确保本地安装 Node.js `>=16`(建议 20.x)
+- **框架**：Vue 3（Composition API）+ TypeScript
+- **构建**：Vite 8 + SCSS + `vite-svg-loader`
+- **包管理**：pnpm
+
+---
+
+## 本地开发与构建
+
+需要 Node.js 20+ 与 pnpm：
 
 ```bash
-# 克隆代码
 git clone https://github.com/szoxidy/websites.git
 cd websites
-
-# 安装依赖
-pnpm install
-
-# 本地开发
-pnpm dev  # 打开 http://127.0.0.1:4174
-
-# 构建生产包
-pnpm build
+pnpm install --frozen-lockfile
+pnpm dev      # 本地预览
+pnpm test     # 运行搜索与地址识别单测
+pnpm build    # vue-tsc 类型检查 + 生产构建
 ```
 
 ---
 
-## ❤️ 支持
+## 说明
 
-如果你喜欢本项目，欢迎 🌟 star！也可分享给朋友；如有问题，请发送邮件至 [szoxidy@gmail.com](mailto:szoxidy@gmail.com)。
+- 在线地址：[https://www.szoxidy.com/websites/](https://www.szoxidy.com/websites/)
+- 联系邮箱：[szoxidy@gmail.com](mailto:szoxidy@gmail.com)
 
-* 访问网站：[https://www.szoxidy.com/websites/](https://www.szoxidy.com/websites/)
-
-> **声明**：此项目仅供学习交流，已获原作者同意，严禁用于商业用途或二次分发。
+> 本项目为个人学习与日常使用版本，已获原作者同意，不用于商业用途或二次分发。

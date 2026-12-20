@@ -1,85 +1,60 @@
 # <h4 align="right"><strong>English | <a href="README.md">简体中文</a></strong></h4>
 
-<p align="center">
-  <img src="https://q1.qlogo.cn/g?b=qq&nk=2847005463&s=640" width="138" alt="Logo" />
-</p>
-
-<h1 align="center">Szoxidy</h1>
-<p align="center"><strong>Welcome to my personal navigation website</strong></p>
-
-<div align="center">
-  <a href="https://t.me/szoxidy" target="_blank">
-    <img alt="Telegram" src="https://img.shields.io/badge/chat-telegram-blueviolet?style=flat-square&logo=Telegram" />
-  </a>
-  <a href="https://blog.szoxidy.com/" target="_blank">
-        <img alt="See" src="https://img.shields.io/badge/see-Szoxidy Blog-ff69b4">
-    </a>
-</div>
-
----
-
-## 🖥️ Preview
+<h1 align="center">Szoxidy Websites</h1>
+<p align="center"><strong>Minimal personal start page and bookmark navigator</strong></p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/szoxidy/CDN/main/web/common/image/light-mode.png" alt="index" width="800"/>
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/szoxidy/CDN/main/web/common/image/dark-mode.png" alt="index" width="800"/>
+  <a href="https://www.szoxidy.com/websites/">Live Site</a> ·
+  <a href="https://www.szoxidy.com/">Homepage</a> ·
+  <a href="https://blog.szoxidy.com/">Blog</a>
 </p>
 
 ---
 
-## ✨ Features
+## Preview
 
-* 🎯 **Smart Search Bar**: Supports multiple input formats including URLs, local file paths, IP addresses, etc., with automatic recognition and redirection
-* 🌗 **Theme Switching**: Supports light/dark themes, automatically follows system settings, with manual toggle support
-* ⏰ **Real-time Clock**: Displays current Beijing time with second-level precision
-* 🔗 **Bookmark Navigation**: Carefully curated quick access to commonly used websites, including learning, entertainment, development, and other categories
-* 📱 **Responsive Design**: Perfectly adapts to mobile and desktop devices
-*  ⚡ **High Performance**: Built on Vue 3 Composition API with Vite for fast loading
+![Light mode preview](.github/previews/light-mode.webp)
+
+![Dark mode preview](.github/previews/dark-mode.webp)
 
 ---
 
-## 🛠️ Tech Stack
+## Features
 
-* **Build Tool**: Vite
-* **Frontend Framework**: Vue3 (Composition API)
-* **Development Language**: TypeScript
-* **Styling**: SCSS + TailwindCSS
-* **Time Processing**: Native Intl.DateTimeFormat
-* **Utility Library**: @vueuse/core
-* **Package Manager**: pnpm
+- **Quick Multi-Engine Search**: Defaults to Bing; type an engine keyword (e.g. `google`, `deepseek`, `github`, `bilibili`) and press `Tab` to switch providers, with `Shift+Tab` navigation, `Esc` / outside-click dismissal, clickable right search button, URL/IP direct navigation, and unsafe local-path blocking.
+- **Light & Dark Themes**: Follows system preference with manual toggle.
+- **Live Clock**: Real-time Beijing clock powered by native `Intl.DateTimeFormat`.
+- **Curated Bookmarks**: Two-row quick grid for AI, development, cloud hosting, social, and daily tools; all icons and `.cur` cursors are self-hosted locally.
+- **Responsive & Lightweight**: Pure Vue 3 + TypeScript + SCSS with zero external runtime dependencies.
 
 ---
 
-## 🚀 Installation & Usage
+## Tech Stack
 
-1. Make sure Node.js `>=16` is installed locally (20.x is recommended)
+- **Framework**: Vue 3 (Composition API) + TypeScript
+- **Build**: Vite 8 + SCSS + `vite-svg-loader`
+- **Package Manager**: pnpm
+
+---
+
+## Development
+
+Requires Node.js 20+ and pnpm:
 
 ```bash
-# Clone the code
 git clone https://github.com/szoxidy/websites.git
 cd websites
-
-# Install dependencies
-pnpm install
-
-# Local development
-pnpm dev # Open http://localhost:5173
-
-# Build production package
-pnpm build
+pnpm install --frozen-lockfile
+pnpm dev      # Local dev server
+pnpm test     # Run search & URL parsing tests
+pnpm build    # Type-check with vue-tsc and build dist/
 ```
 
 ---
 
-## ❤️ Support
+## Links
 
-If you like this project, please 🌟 star it! You can also share it with your friends; if you have any questions, please
-send email to [szoxidy@gmail.com](mailto:szoxidy@gmail.com).
+- Live site: [https://www.szoxidy.com/websites/](https://www.szoxidy.com/websites/)
+- Contact: [szoxidy@gmail.com](mailto:szoxidy@gmail.com)
 
-* Visit the website: [https://www.szoxidy.com](https://www.szoxidy.com)
-
-> **Disclaimer**: This project is only for learning and communication, and has been approved by the original author. It
-> is strictly prohibited to use it for commercial purposes or secondary distribution.
+> Personal non-commercial build adapted with the original author's permission.
