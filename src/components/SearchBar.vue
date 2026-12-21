@@ -540,6 +540,7 @@ onUnmounted(() => {
   border-radius: 18px;
   background: var(--provider-panel-background, rgba(255, 255, 255, .96));
   box-shadow: 0 14px 36px rgba(0, 0, 0, .16);
+  -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 
   &::-webkit-scrollbar {
