@@ -55,6 +55,6 @@ pnpm build    # vue-tsc 类型检查 + 生产构建
 ## 说明
 
 - 在线地址：[https://www.szoxidy.com/websites/](https://www.szoxidy.com/websites/)
-- 联系邮箱：[szoxidy@gmail.com](mailto:szoxidy@gmail.com)
+- 联系邮箱：[i@szoxidy.com](mailto:i@szoxidy.com)
 
 > 本项目为个人学习与日常使用版本，已获原作者同意，不用于商业用途或二次分发。

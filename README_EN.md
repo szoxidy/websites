@@ -55,6 +55,6 @@ pnpm build    # Type-check with vue-tsc and build dist/
 ## Links
 
 - Live site: [https://www.szoxidy.com/websites/](https://www.szoxidy.com/websites/)
-- Contact: [szoxidy@gmail.com](mailto:szoxidy@gmail.com)
+- Contact: [i@szoxidy.com](mailto:i@szoxidy.com)
 
 > Personal non-commercial build adapted with the original author's permission.
