@@ -39,7 +39,7 @@
 
 ## 本地开发与构建
 
-需要 Node.js 20+ 与 pnpm：
+需要 Node.js 22+ 与 pnpm：
 
 ```bash
 git clone https://github.com/szoxidy/websites.git

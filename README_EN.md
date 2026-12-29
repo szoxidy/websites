@@ -39,7 +39,7 @@
 
 ## Development
 
-Requires Node.js 20+ and pnpm:
+Requires Node.js 22+ and pnpm:
 
 ```bash
 git clone https://github.com/szoxidy/websites.git
